@@ -1,0 +1,121 @@
+[
+  {
+    "document_id": "DOC001",
+    "document_name": "Panduan Akademik",
+    "chunk_id": "CH001",
+    "section": "Aturan Kehadiran",
+    "page_number": 12,
+    "keywords": [
+      "kehadiran",
+      "absensi",
+      "UAS",
+      "ujian"
+    ],
+    "content": "Mahasiswa wajib memenuhi minimal kehadiran perkuliahan sesuai ketentuan kampus agar dapat mengikuti Ujian Akhir Semester atau UAS. Jika kehadiran mahasiswa kurang dari ketentuan, mahasiswa dapat dikenakan sanksi akademik dan berisiko tidak diperbolehkan mengikuti ujian."
+  },
+  {
+    "document_id": "DOC001",
+    "document_name": "Panduan Akademik",
+    "chunk_id": "CH002",
+    "section": "Cuti Akademik",
+    "page_number": 18,
+    "keywords": [
+      "cuti",
+      "akademik",
+      "izin kuliah"
+    ],
+    "content": "Cuti akademik adalah izin berhenti sementara dari kegiatan perkuliahan dalam periode tertentu. Mahasiswa yang ingin mengajukan cuti akademik wajib mengisi formulir pengajuan, meminta persetujuan dosen pembimbing akademik, dan menyerahkan dokumen ke bagian akademik sebelum batas waktu yang ditentukan."
+  },
+  {
+    "document_id": "DOC001",
+    "document_name": "Panduan Akademik",
+    "chunk_id": "CH003",
+    "section": "Sistem SKS",
+    "page_number": 9,
+    "keywords": [
+      "SKS",
+      "mata kuliah",
+      "semester"
+    ],
+    "content": "Sistem Kredit Semester atau SKS digunakan untuk mengukur beban studi mahasiswa. Jumlah SKS maksimal yang dapat diambil mahasiswa dalam satu semester mengikuti ketentuan indeks prestasi dan aturan akademik kampus."
+  },
+  {
+    "document_id": "DOC002",
+    "document_name": "Kalender Akademik",
+    "chunk_id": "CH004",
+    "section": "Jadwal KRS",
+    "page_number": 2,
+    "keywords": [
+      "KRS",
+      "registrasi",
+      "mata kuliah"
+    ],
+    "content": "Pengisian KRS dilakukan sebelum masa perkuliahan dimulai. Mahasiswa wajib mengisi KRS sesuai jadwal yang telah ditentukan oleh bagian akademik agar dapat mengikuti perkuliahan pada semester berjalan."
+  },
+  {
+    "document_id": "DOC002",
+    "document_name": "Kalender Akademik",
+    "chunk_id": "CH005",
+    "section": "Jadwal UTS dan UAS",
+    "page_number": 3,
+    "keywords": [
+      "UTS",
+      "UAS",
+      "ujian",
+      "jadwal"
+    ],
+    "content": "Ujian Tengah Semester atau UTS dilaksanakan pada pertengahan semester. Ujian Akhir Semester atau UAS dilaksanakan pada akhir semester setelah seluruh kegiatan perkuliahan selesai sesuai kalender akademik."
+  },
+  {
+    "document_id": "DOC002",
+    "document_name": "Kalender Akademik",
+    "chunk_id": "CH006",
+    "section": "Wisuda",
+    "page_number": 5,
+    "keywords": [
+      "wisuda",
+      "kelulusan",
+      "jadwal wisuda"
+    ],
+    "content": "Pelaksanaan wisuda dilakukan sesuai jadwal yang diumumkan dalam kalender akademik. Mahasiswa yang telah memenuhi seluruh syarat kelulusan dan administrasi dapat mengikuti proses wisuda."
+  },
+  {
+    "document_id": "DOC003",
+    "document_name": "Panduan Beasiswa",
+    "chunk_id": "CH007",
+    "section": "Persyaratan Beasiswa",
+    "page_number": 4,
+    "keywords": [
+      "beasiswa",
+      "syarat",
+      "pendaftaran"
+    ],
+    "content": "Pendaftaran beasiswa membutuhkan beberapa dokumen seperti formulir pendaftaran, Kartu Tanda Mahasiswa, transkrip nilai, surat keterangan aktif kuliah, dan dokumen pendukung lain sesuai jenis beasiswa yang dipilih."
+  },
+  {
+    "document_id": "DOC003",
+    "document_name": "Panduan Beasiswa",
+    "chunk_id": "CH008",
+    "section": "Jadwal Seleksi Beasiswa",
+    "page_number": 6,
+    "keywords": [
+      "beasiswa",
+      "seleksi",
+      "jadwal"
+    ],
+    "content": "Seleksi beasiswa dilakukan melalui beberapa tahap, yaitu pendaftaran berkas, verifikasi dokumen, seleksi administrasi, dan pengumuman penerima beasiswa. Jadwal seleksi mengikuti informasi resmi dari bagian kemahasiswaan."
+  },
+  {
+    "document_id": "DOC003",
+    "document_name": "Panduan Beasiswa",
+    "chunk_id": "CH009",
+    "section": "Jenis Beasiswa",
+    "page_number": 2,
+    "keywords": [
+      "jenis beasiswa",
+      "bantuan dana",
+      "prestasi"
+    ],
+    "content": "Beasiswa kampus dapat diberikan dalam beberapa jenis, seperti beasiswa prestasi akademik, beasiswa bantuan biaya pendidikan, dan beasiswa khusus sesuai kebijakan kampus."
+  }
+]

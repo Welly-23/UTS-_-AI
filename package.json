@@ -1,0 +1,13 @@
+{
+  "name": "kampusbot-rag-pro",
+  "version": "1.0.0",
+  "description": "Professional Mini RAG mock demo untuk CampusBot",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  }
+}

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusBot RAG Pro</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --sidebar: #111827;
+      --panel: #1e293b;
+      --card: #111827;
+      --border: #334155;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --user: #2563eb;
+      --bot: #1f2937;
+      --success: #22c55e;
+      --warning: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .app {
+      width: 100vw;
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr) 320px;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+      display: grid;
+      place-items: center;
+      font-size: 23px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .logo h1 {
+      font-size: 22px;
+      margin: 0;
+    }
+
+    .logo p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .menu-title {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 8px;
+    }
+
+    .menu-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-item.active {
+      background: #172033;
+      border-color: var(--border);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .main {
+      min-width: 0;
+      height: 100vh;
+      display: grid;
+      grid-template-rows: 76px minmax(0, 1fr) 86px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .topbar {
+      height: 76px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      background: var(--bg);
+      flex-shrink: 0;
+    }
+
+    .topbar h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .topbar p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .badge {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.12);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .chat {
+      min-height: 0;
+      overflow-y: auto;
+      padding: 24px;
+      scroll-behavior: smooth;
+    }
+
+    .message {
+      display: flex;
+      margin-bottom: 18px;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .message.user {
+      justify-content: flex-end;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      font-weight: bold;
+    }
+
+    .bot .avatar {
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+    }
+
+    .user .avatar {
+      background: var(--user);
+      order: 2;
+    }
+
+    .bubble {
+      max-width: 78%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      line-height: 1.55;
+      font-size: 15px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .bot .bubble {
+      background: var(--bot);
+      border: 1px solid var(--border);
+      border-top-left-radius: 4px;
+    }
+
+    .user .bubble {
+      background: var(--user);
+      border-top-right-radius: 4px;
+    }
+
+    .composer {
+      height: 86px;
+      border-top: 1px solid var(--border);
+      padding: 14px 20px;
+      background: var(--bg);
+      flex-shrink: 0;
+    }
+
+    .input-wrap {
+      display: flex;
+      gap: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 8px;
+      border-radius: 18px;
+    }
+
+    input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 15px;
+      padding: 8px;
+      min-width: 0;
+    }
+
+    button {
+      border: none;
+      background: var(--primary);
+      color: #082f49;
+      font-weight: bold;
+      border-radius: 12px;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+
+    .right-panel {
+      height: 100vh;
+      overflow-y: auto;
+      border-left: 1px solid var(--border);
+      background: var(--sidebar);
+      padding: 20px;
+    }
+
+    .panel-card {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .panel-card h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+    }
+
+    .small {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .source-item {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .score-bar {
+      height: 8px;
+      background: #334155;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .score-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+    }
+
+    .context-box {
+      background: var(--panel);
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .answered { color: #86efac; }
+    .out_of_scope, .not_found, .low_confidence { color: #fbbf24; }
+
+    @media (max-width: 1050px) {
+      .app {
+        grid-template-columns: 220px minmax(0, 1fr);
+      }
+      .right-panel {
+        display: none;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+      .bubble {
+        max-width: 92%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-icon">C</div>
+        <div>
+          <h1>CampusBot</h1>
+          <p>Mini RAG Demo</p>
+        </div>
+      </div>
+
+      <div class="menu-title">Dokumen Kampus</div>
+      <div class="menu-item active">📘 Panduan Akademik</div>
+      <div class="menu-item">📅 Kalender Akademik</div>
+      <div class="menu-item">🎓 Panduan Beasiswa</div>
+      <div class="menu-item">📝 KRS & KHS</div>
+      <div class="menu-item">📌 Jadwal Ujian</div>
+
+      <div class="menu-title">Guardrails</div>
+      <div class="menu-item">✅ Jawab dari dokumen</div>
+      <div class="menu-item">🔎 Tampilkan source</div>
+      <div class="menu-item">🚫 Tolak pertanyaan luar kampus</div>
+
+      <div class="sidebar-footer">
+        Demo ini menggunakan dataset mock, keyword retrieval, source evidence, dan confidence score.
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2>AI Assistant Informasi Akademik Mahasiswa</h2>
+          <p>Tanya seputar KRS, UAS, cuti akademik, SKS, wisuda, dan beasiswa.</p>
+        </div>
+        <div class="badge">● API Online</div>
+      </header>
+
+      <section id="chat" class="chat">
+        <div class="message bot">
+          <div class="avatar">C</div>
+          <div class="bubble">Halo, saya CampusBot. Saya akan menjawab berdasarkan dokumen akademik kampus yang tersedia.</div>
+        </div>
+      </section>
+
+      <footer class="composer">
+        <div class="input-wrap">
+          <input id="questionInput" type="text" placeholder="Tulis pertanyaan kamu di sini..." />
+          <button onclick="askBot()">Kirim</button>
+        </div>
+      </footer>
+    </main>
+
+    <aside class="right-panel">
+      <div class="panel-card">
+        <h3>Retrieval Status</h3>
+        <div id="statusText" class="small">Belum ada query.</div>
+        <div id="statusBadge" class="status">idle</div>
+      </div>
+
+      <div class="panel-card">
+        <h3>Source / Evidence</h3>
+        <div id="sourceList" class="small">Source akan muncul setelah user bertanya.</div>
+      </div>
+
+      <div class="panel-card">
+        <h3>Retrieved Context</h3>
+        <div id="contextList" class="small">Context akan muncul di sini.</div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const chat = document.getElementById("chat");
+    const input = document.getElementById("questionInput");
+    const sourceList = document.getElementById("sourceList");
+    const contextList = document.getElementById("contextList");
+    const statusText = document.getElementById("statusText");
+    const statusBadge = document.getElementById("statusBadge");
+
+    function scrollChatToBottom() {
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function addMessage(text, type) {
+      const wrapper = document.createElement("div");
+      wrapper.className = `message ${type}`;
+
+      const avatar = document.createElement("div");
+      avatar.className = "avatar";
+      avatar.textContent = type === "bot" ? "C" : "U";
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = text;
+
+      wrapper.appendChild(avatar);
+      wrapper.appendChild(bubble);
+      chat.appendChild(wrapper);
+      scrollChatToBottom();
+      return wrapper;
+    }
+
+    function updatePanel(data) {
+      statusText.textContent = `Status: ${data.status || "unknown"}`;
+      statusBadge.textContent = data.status || "unknown";
+      statusBadge.className = `status ${data.status || ""}`;
+
+      if (data.source && data.source.length > 0) {
+        sourceList.innerHTML = "";
+        data.source.forEach(src => {
+          const div = document.createElement("div");
+          div.className = "source-item";
+          div.innerHTML = `
+            <b>${src.document_name}</b><br>
+            Section: ${src.section}<br>
+            Chunk: ${src.chunk_id} | Page: ${src.page_number}<br>
+            Score: ${src.score} | Confidence: ${src.confidence}%
+            <div class="score-bar"><div class="score-fill" style="width:${src.confidence}%"></div></div>
+          `;
+          sourceList.appendChild(div);
+        });
+      } else {
+        sourceList.innerHTML = `<div class="small">Tidak ada source yang digunakan.</div>`;
+      }
+
+      if (data.retrieved_context && data.retrieved_context.length > 0) {
+        contextList.innerHTML = "";
+        data.retrieved_context.forEach(ctx => {
+          const div = document.createElement("div");
+          div.className = "context-box";
+          div.textContent = ctx;
+          contextList.appendChild(div);
+        });
+      } else {
+        contextList.innerHTML = `<div class="small">Tidak ada retrieved context.</div>`;
+      }
+    }
+
+    async function askBot() {
+      const question = input.value.trim();
+      if (!question) return;
+
+      addMessage(question, "user");
+      input.value = "";
+      input.focus();
+
+      const loadingMessage = addMessage("Sedang mencari dokumen yang relevan...", "bot");
+
+      try {
+        const response = await fetch("/kampusbot/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question })
+        });
+
+        const data = await response.json();
+
+        loadingMessage.remove();
+        addMessage(data.answer, "bot");
+        updatePanel(data);
+      } catch (error) {
+        loadingMessage.remove();
+        addMessage("Terjadi error saat menghubungi API.", "bot");
+      }
+    }
+
+    input.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") askBot();
+    });
+  </script>
+</body>
+</html>
